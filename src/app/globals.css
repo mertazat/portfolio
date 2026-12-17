@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* Koyu tema: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────── Tasarım belirteçleri ───────── */
+:root {
+  --background: #ffffff;
+  --surface: #f6f7f9;
+  --surface-2: #eef0f4;
+  --foreground: #0a0f1c;
+  --muted: #586174;
+  --subtle: #8a92a3;
+  --border: rgb(10 15 28 / 0.09);
+  --border-strong: rgb(10 15 28 / 0.16);
+  --navy: #0f2557;
+  --accent: #1f47b8;
+  --accent-soft: rgb(31 71 184 / 0.08);
+  --ring: rgb(31 71 184 / 0.45);
+  --glow: rgb(31 71 184 / 0.14);
+  --card-shadow: 0 1px 0 rgb(10 15 28 / 0.03), 0 8px 24px -12px rgb(10 15 28 / 0.12);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #05070d;
+  --surface: #0a0e18;
+  --surface-2: #111727;
+  --foreground: #eceff6;
+  --muted: #949db0;
+  --subtle: #6b7488;
+  --border: rgb(255 255 255 / 0.075);
+  --border-strong: rgb(255 255 255 / 0.14);
+  --navy: #0f2557;
+  --accent: #86a2ff;
+  --accent-soft: rgb(134 162 255 / 0.1);
+  --ring: rgb(134 162 255 / 0.5);
+  --glow: rgb(58 92 210 / 0.28);
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-navy: var(--navy);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --shadow-card: var(--card-shadow);
+}
+
+/* ───────── Temel ───────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--background);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ───────── Yardımcılar ───────── */
+@utility text-balance {
+  text-wrap: balance;
+}
+
+/* İnce ızgara arka planı, üstten aşağı solar */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* Başlıklarda hafif metalik geçiş */
+@utility text-gradient {
+  background: linear-gradient(180deg, var(--foreground) 30%, color-mix(in oklab, var(--foreground) 55%, transparent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fareyi takip eden ışık efekti (SpotlightCard) */
+@utility spotlight {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-soft),
+    transparent 65%
+  );
+}
+
+/* Kartların üst kenarındaki ince parlama */
+@utility hairline-top {
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
