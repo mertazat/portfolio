@@ -280,7 +280,7 @@ export const content: SiteContent = {
       ],
       metrics: [],
       tech: ["C++17", "Yocto", "Qt", "POSIX", "journalctl"],
-      links: {},
+      links: { github: "https://github.com/mertazat/come361-reflexwall-app-supervisor" },
     },
     {
       slug: "e-satis",
@@ -332,7 +332,7 @@ export const content: SiteContent = {
       ],
       metrics: [],
       tech: ["LLM", "RAG"],
-      links: {},
+      links: { github: "https://github.com/mertazat/payporter-local-ai" },
     },
     {
       slug: "ai-chatbot",
